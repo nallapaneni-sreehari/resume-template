@@ -1,56 +1,14 @@
+\documentclass[a4paper,10pt]{article}
 
-\documentclass[a4paper,8pt]{article}
-
-\usepackage{parskip} 
-\usepackage{hologo}
+% ---------- Packages ----------
 \usepackage{fontspec}
-
-%other packages for formatting
-\RequirePackage{color}
-\RequirePackage{graphicx}
-\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{parskip}
+\usepackage[dvipsnames]{xcolor}
 \usepackage[scale=0.9, top=.4in, bottom=.4in]{geometry}
-
-%tabularx environment
-\usepackage{tabularx}
-
-%for lists within experience section
 \usepackage{enumitem}
-
-% centered version of 'X' col. type
-\newcolumntype{C}{>{\centering\arraybackslash}X} 
-
-%to prevent spillover of tabular into next pages
-\usepackage{supertabular}
-\usepackage{tabularx}
-\newlength{\fullcollw}
-\setlength{\fullcollw}{0.42\textwidth}
-
-%custom \section
-\usepackage{titlesec}				
-\usepackage{multicol}
-\usepackage{multirow}
-
-%CV Sections inspired by: 
-%http://stefano.italians.nl/archives/26
-\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
-\titlespacing{\section}{1pt}{2pt}{2pt}
-
-%for publications
-\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
-
-%Setup hyperref package, and colours for links
-\usepackage[unicode, colorlinks=true, linkcolor=black, urlcolor=black, pdfborder={0 0 0}]{hyperref}
-\color[HTML]{110223}%{1C033C}
-\addbibresource{citations.bib}
-\setlength\bibitemsep{1em}
-
-%for social icons
+\usepackage{titlesec}
 \usepackage{fontawesome5}
-% \usepackage{times}
-
-% For underline
-\usepackage[normalem]{ulem}
+\usepackage[unicode, colorlinks=true, linkcolor=black, urlcolor=black, pdfborder={0 0 0}]{hyperref}
 
 \setmainfont{Poppins}[
   Path = ./,
@@ -58,172 +16,134 @@
   BoldFont = *-SemiBold
 ]
 
+% ---------- Colours ----------
+\definecolor{primary}{HTML}{1C033C}
+\definecolor{accent}{HTML}{371E77}
+\definecolor{highlight}{HTML}{4B28A4}
+\definecolor{linkblue}{HTML}{4051FF}
+
+% ---------- Layout ----------
+\pagestyle{empty}
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{1pt}{10pt}{6pt}
+\setlist[itemize]{nosep, leftmargin=2em, itemsep=2pt}
+
+% ---------- Macros ----------
+% Header contact item: \contact{url}{icon}{text}  (empty url = plain text)
+\newcommand{\contact}[3]{%
+  \ifx\relax#1\relax
+    \textcolor{accent}{#2\ #3}%
+  \else
+    \href{#1}{\textcolor{accent}{\underline{\raisebox{-0.05\height}{#2} #3}}}%
+  \fi}
+\newcommand{\sep}{~$|$~}
+
+% Skill line: \skill{label}{items}
+\newcommand{\skill}[2]{\textbf{#1:} #2}
+
+% Project link: \plink{url}{label}, \live{url}
+\newcommand{\plink}[2]{[\href{#1}{\textcolor{linkblue}{\underline{\textbf{#2}}}}]}
+\newcommand{\live}[1]{\plink{#1}{Live \faExternalLink*}}
+
+% Job entry: \begin{job}{Company, City}{Dates}{Title} \item ... \end{job}
+\newenvironment{job}[3]{%
+  \textbf{#1}\hfill\textcolor{accent}{#2}\\[2pt]
+  \textcolor{accent}{\textbf{\textit{#3}}}%
+  \begin{itemize}[topsep=3pt]}
+  {\end{itemize}\vspace{4pt}}
+
+% Project entry (inside itemize): \project{Title}{links}{description}
+\newcommand{\project}[3]{\item \textbf{#1 #2:} #3}
+
+% ---------- Document ----------
 \begin{document}
+\color{primary}
 
-% non-numbered pages
-\pagestyle{empty} 
+\begin{center}
+  {\Huge Sreehari Nallapaneni}\\[12pt]
+  \contact{https://iamsreehari.in}{\faGlobe}{iamsreehari.in}\sep
+  \contact{mailto:sreehari.nallapaneni@gmail.com}{\faEnvelope}{sreehari.nallapaneni@gmail.com}\sep
+  \contact{}{\faMobile}{+91 9398644067}\sep
+  \contact{https://github.com/nallapaneni-sreehari}{\faGithub}{GitHub}\sep
+  \contact{https://linkedin.com/in/sreehari-nallapaneni-0b1809161}{\faLinkedin}{LinkedIn}
+\end{center}
 
-
-\begin{tabularx}{\linewidth}{@{} C @{}}
-\color[HTML]{1C033C} \Huge{Sreehari Nallapaneni} \\[6pt]
-\\
-\href{https://iamsreehari.in}{\textcolor[HTML]{371e77}{\underline{\raisebox{-0.05\height}{\faGlobe} iamsreehari.in}}} $|$
-\textcolor[HTML]{371e77}{\faEnvelope\ sreehari.nallapaneni@gmail.com} $|$
-\textcolor[HTML]{371e77}{\faMobile\ +91 9398644067}
-\\[3pt]
-
-\href{https://github.com/nallapaneni-sreehari}{\textcolor[HTML]{371e77}{\underline{\raisebox{-0.05\height}{\faGithub} github.com/nallapaneni-sreehari}}} $|$
-\href{https://linkedin.com/in/sreehari-nallapaneni-0b1809161}{\textcolor[HTML]{371e77}{\underline{\raisebox{-0.05\height}{\faLinkedin} linkedin.com/in/sreehari-nallapaneni-0b1809161}}} 
-
-\end{tabularx}
+\section{Professional Summary}
+Full Stack Software Engineer with nearly 5 years of experience building scalable web applications and RESTful APIs using Node.js, TypeScript, Angular, React, PostgreSQL and MongoDB. Experienced in microservices, clean architecture and cloud deployments on AWS. Practises Test-Driven Development (TDD) and collaborates effectively within Agile/Scrum teams to deliver high-quality software.
 
 \section{Skills}
-\vspace{0.5em}
-\color[HTML]{1C033C}\textbf{Programming Languages:} JavaScript (ES6+), TypeScript, Python, SQL \\[3pt]
-\color[HTML]{1C033C}\textbf{Frontend:} Angular, ReactJS, HTML5, CSS3, Tailwind CSS, Bootstrap \\[3pt]
-\color[HTML]{1C033C}\textbf{Backend:} Node.js, Express.js, RESTful API Design, Microservices Architecture \\[3pt]
-\color[HTML]{1C033C}\textbf{Databases:} MongoDB, PostgreSQL, MySQL \\[3pt]
-\color[HTML]{1C033C}\textbf{Cloud \& DevOps:} AWS (EC2, S3, Lambda, API Gateway), Git, Docker (Basics), CI/CD \\[3pt]
-\color[HTML]{1C033C}\textbf{Practices:} Test-Driven Development (TDD), Agile/Scrum, Clean Architecture, Code Reviews
-\vspace{10pt}
-% Experience
+\skill{Programming Languages}{JavaScript (ES6+), TypeScript, Python, SQL}\\[3pt]
+\skill{Frontend}{ReactJS, Angular, HTML5, CSS3, Tailwind CSS, Bootstrap}\\[3pt]
+\skill{Backend}{Node.js, Express.js, RESTful API Design, Microservices Architecture}\\[3pt]
+\skill{Databases}{MongoDB, PostgreSQL, MySQL}\\[3pt]
+\skill{Cloud \& DevOps}{AWS (EC2, S3, Lambda, API Gateway), Git, Docker (Basics), CI/CD}\\[3pt]
+\skill{Practices}{Test-Driven Development (TDD), Agile/Scrum, Clean Architecture, Code Reviews}
+
 \section{Work Experience}
-\vspace{0.5em}
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Infosys, Hyderabad} \hfill \color[HTML]{371e77} April 2024 – Present \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Software Engineer}} \hfill \color[HTML]{4B28A4} \\[5pt]
-\begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep, after=\strut, leftmargin=2em, itemsep=2pt]
-        \item Developed \textbf{40+} RESTful APIs with secure authentication, clean architecture principles, and optimized database queries.
-        \item Integrated \textbf{15+} core features in a microservices architecture, improving scalability and maintainability.
-        \item Applied lazy loading and caching strategies to improve page performance by over \textbf{30\%}.
-        \item Built reusable, component-driven UI using Angular, ensuring high responsiveness and performance.
-        \item Followed \textbf{Test-Driven Development (TDD)} approach, writing unit and integration test cases to ensure code reliability and maintainability.
-        \item Actively worked in \textbf{Agile/Scrum} environment, participating in sprint planning, daily stand-ups, retrospectives, and conducting PR reviews.
-    \end{itemize}
-\end{minipage}
-\end{tabularx}
+\begin{job}{Infosys, Hyderabad}{April 2024 – Present}{Software Engineer}
+  \item Developed \textbf{40+} RESTful APIs with secure authentication, clean architecture principles, and optimized database queries.
+  \item Integrated \textbf{15+} core features in a microservices architecture, improving scalability and maintainability.
+  \item Applied lazy loading and caching strategies to improve page performance by over \textbf{30\%}.
+  \item Built reusable, component-driven UI using Angular, ensuring high responsiveness and performance.
+  \item Followed \textbf{Test-Driven Development (TDD)} approach, writing unit and integration test cases to ensure code reliability and maintainability.
+  \item Actively worked in \textbf{Agile/Scrum} environment, participating in sprint planning, daily stand-ups, retrospectives, and conducting PR reviews.
+\end{job}
 
-\vspace{4pt}
+\begin{job}{TRC Solutions Pvt. Ltd., Hyderabad}{Sept 2022 – April 2024}{Software Engineer}
+  \item Developed backend services using Node.js and Express.js, improving service performance by 50\%.
+  \item Built \textbf{80+} secure REST APIs using SQL/NoSQL, following best practices and scalable architecture.
+  \item Enhanced and refactored the source code and scaled the backend server thus improving the performance of the service by almost \textbf{70\%}.
+  \item Deployed full-stack applications in the cloud with a secure and reliable architecture.
+  \item Improved report scheduler speed by \textbf{60\%} by optimizing MongoDB queries and implementing batch data fetching.
+\end{job}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{TRC Solutions Pvt. Ltd., Hyderabad} \hfill \color[HTML]{371e77} Sept 2022 – April 2024 \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Software Engineer}} \hfill \color[HTML]{4B28A4} \\[5pt]
-\begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep, after=\strut, leftmargin=2em, itemsep=2pt]
-        \item Developed backend services using Node.js and Express.js, improving service performance by 50\%.
-        \item Built \textbf{80+} secure REST APIs using SQL/NoSQL, following best practices and scalable architecture.
-        \item Enhanced and refactored the source code and scaled the backend server thus improving the performance of the service by almost \textbf{70\%}.
-        \item Deployed full-stack applications in the cloud with a secure and reliable architecture.
-        \item Improved report scheduler speed by \textbf{60\%} by optimizing MongoDB queries and implementing batch data fetching.
-    \end{itemize}
-\end{minipage}
-\end{tabularx}
+\begin{job}{Tata Elxsi, Bangalore}{August 2021 – Sept 2022}{Software Engineer}
+  \item Designed a reliable data pipeline for IoT devices using Python and PostgreSQL, deployed via AWS Lambda.
+  \item Created \textbf{50+} RESTful APIs using Node.js and Express.js for user, order, and product flows.
+  \item Optimized query performance and used caching to enhance system response time.
+  \item Deployed services in AWS cloud (S3, EC2, Lambda, API Gateway) for scalable backend processing.
+\end{job}
 
-\vspace{4pt}
+\begin{job}{Way2Online, Hyderabad}{May 2020 – May 2021}{Software Engineer Intern}
+  \item Built SDK with email tracking capabilities integrated with the admin dashboard.
+  \item Developed REST APIs using Node.js and Express.js to retrieve and analyze user email stats.
+  \item Designed user retention and segment search features to enhance product insights.
+  \item Collaborated with a team to build frontend modules using Angular and integrated APIs.
+\end{job}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Tata Elxsi, Bangalore} \hfill \color[HTML]{371e77} August 2021 – Sept 2022 \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Software Engineer}} \hfill \color[HTML]{4B28A4} \\[5pt]
-\begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep, after=\strut, leftmargin=2em, itemsep=2pt]
-        \item Designed a reliable data pipeline for IoT devices using Python and PostgreSQL, deployed via AWS Lambda.
-        \item Created \textbf{50+} RESTful APIs using Node.js and Express.js for user, order, and product flows.
-        \item Optimized query performance and used caching to enhance system response time.
-        \item Deployed services in AWS cloud (S3, EC2, Lambda, API Gateway) for scalable backend processing.
-    \end{itemize}
-\end{minipage}
-\end{tabularx}
-
-\vspace{4pt}
-
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Way2Online, Hyderabad} \hfill \color[HTML]{371e77} May 2020 – May 2021 \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Software Engineer Intern}} \hfill \color[HTML]{4B28A4} \\[5pt]
-\begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep, after=\strut, leftmargin=2em, itemsep=2pt]
-        \item Built SDK with email tracking capabilities integrated with the admin dashboard.
-        \item Developed REST APIs using Node.js and Express.js to retrieve and analyze user email stats.
-        \item Designed user retention and segment search features to enhance product insights.
-        \item Collaborated with a team to build frontend modules using Angular and integrated APIs.
-    \end{itemize}
-\end{minipage}
-\end{tabularx}
-\vspace{10pt} 
-% Education
 \section{Education}
-\vspace{0.5em}
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\color[HTML]{1C033C} \textbf{IIIT RK Valley} & \hfill \color[HTML]{371e77} July 2015 - Aug 2021 \\[4pt]
-\color[HTML]{371e77} B.Tech. in Computer Science and Engineering & \hfill \color[HTML]{4B28A4} \textit{\textbf{CGPA: 8.1/10}} \\[3pt]
-\color[HTML]{371e77} PUC (Pre-University Course) – MPC Stream & \hfill \color[HTML]{4B28A4} \textit{\textbf{CGPA: 7.6/10}} \\
-\multicolumn{0}{@{}X@{}}{}
-\end{tabularx}\\[3pt]
-\vspace{10pt} 
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+  \textbf{IIIT RK Valley} & \textcolor{accent}{July 2015 – Aug 2021} \\[4pt]
+  \textcolor{accent}{B.Tech. in Computer Science and Engineering} & \textcolor{highlight}{\textbf{\textit{CGPA: 8.1/10}}} \\[3pt]
+  \textcolor{accent}{PUC (Pre-University Course) – MPC Stream} & \textcolor{highlight}{\textbf{\textit{CGPA: 7.6/10}}}
+\end{tabular*}
 
-%Projects
 \section{Personal Projects}
-\vspace{0.5em}
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep, after=\strut, leftmargin=2em, itemsep=2pt]
-        \item \textbf{MacroTracker – AI-Powered Nutrition \& Macro Tracking App 
-        [\href{https://macrostracker.iamsreehari.in}{\textcolor[HTML]{4051FF}{\underline{\textbf{Live} \faExternalLink*}}}]:} 
-        Built a cross-platform \textbf{Ionic/Angular} mobile application (Android) for tracking daily meals, macros (calories, protein, carbs, fat), and water intake with personalised goals. 
-        Developed an \textbf{AI recipe parser} leveraging an LLM to extract per-ingredient nutritional data from plain-text meal descriptions, and integrated \textbf{Milo}, a conversational AI nutrition coach providing personalised insights based on the user's profile and logged meals. 
-        Deployed using \textbf{Docker} with an automated CI/CD pipeline that builds platform-specific images, pushes to Docker Hub, and triggers zero-downtime VM deployment via SSH.
-    \end{itemize}
-\end{minipage}
-\end{tabularx}\\[3pt]
+\begin{itemize}[itemsep=4pt]
+  \project{MacroTracker – AI-Powered Nutrition \& Macro Tracking App}{\live{https://macrostracker.iamsreehari.in}}{%
+    Built a cross-platform \textbf{Ionic/Angular} mobile application (Android) for tracking daily meals, macros (calories, protein, carbs, fat), and water intake with personalised goals.
+    Developed an \textbf{AI recipe parser} leveraging an LLM to extract per-ingredient nutritional data from plain-text meal descriptions, and integrated \textbf{Milo}, a conversational AI nutrition coach providing personalised insights based on the user's profile and logged meals.
+    Deployed using \textbf{Docker} with an automated CI/CD pipeline that builds platform-specific images, pushes to Docker Hub, and triggers zero-downtime VM deployment via SSH.}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep, after=\strut, leftmargin=2em, itemsep=2pt]
-        \item \textbf{DBPilot – AI-Powered Database Assistant 
-        [\href{https://dbpilot.iamsreehari.in/}{\textcolor[HTML]{4051FF}{\underline{\textbf{Live} \faExternalLink*}}}] 
-        [\href{https://github.com/nallapaneni-sreehari/db-pilot.git}{\textcolor[HTML]{4051FF}{\underline{\textbf{GitHub}}}}]:} 
-        Built an AI-powered platform enabling support engineers and non-developers to query \textbf{PostgreSQL, MySQL, and MongoDB} using plain English. 
-        Implemented natural language to safe, read-only \textbf{SQL and MongoDB pipelines} using \textbf{OpenAI GPT-4o}, with results displayed in a paginated table UI.
-    \end{itemize}
-\end{minipage}
-\end{tabularx}\\[3pt]
+  \project{DBPilot – AI-Powered Database Assistant}{\live{https://dbpilot.iamsreehari.in/} \plink{https://github.com/nallapaneni-sreehari/db-pilot.git}{GitHub}}{%
+    Built an AI-powered platform enabling support engineers and non-developers to query \textbf{PostgreSQL, MySQL, and MongoDB} using plain English.
+    Implemented natural language to safe, read-only \textbf{SQL and MongoDB pipelines} using \textbf{OpenAI GPT-4o}, with results displayed in a paginated table UI.}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep, after=\strut, leftmargin=2em, itemsep=2pt]
-        \item \textbf{ReportsForge – Report Automation Platform 
-        [\href{https://reportsforge.iamsreehari.in}{\textcolor[HTML]{4051FF}{\underline{\textbf{Live} \faExternalLink*}}}]:} 
-        Designed and implemented a full-stack web application using the \textbf{PEAN stack (PostgreSQL, Express.js, Angular, Node.js)} for generating automated reports. 
-        Implemented Google OAuth for login and integrated \textbf{Nextcloud Office Suite} to enable custom template creation and document editing in-browser. 
-        Deployed the platform using \textbf{Docker and Nginx} for containerized, production-ready hosting.
-    \end{itemize}
-\end{minipage}
-\end{tabularx}\\[3pt]
+  \project{ReportsForge – Report Automation Platform}{\live{https://reportsforge.iamsreehari.in}}{%
+    Designed and implemented a full-stack web application using the \textbf{PEAN stack (PostgreSQL, Express.js, Angular, Node.js)} for generating automated reports.
+    Implemented Google OAuth for login and integrated \textbf{Nextcloud Office Suite} to enable custom template creation and document editing in-browser.
+    Deployed the platform using \textbf{Docker and Nginx} for containerized, production-ready hosting.}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep, after=\strut, leftmargin=2em, itemsep=2pt]
-        \item \textbf{YouTube AI Agent – Intelligent Video Fetching \& Comparision 
-        [\href{https://youtubeai.iamsreehari.in/}{\textcolor[HTML]{4051FF}{\underline{\textbf{Live} \faExternalLink*}}}]:} 
-        Built an AI-Agent using a REST architecture inspired by the MCP (\textbf{Modal Context Protocol}) architecture to retrieve and compare the YouTube videos. 
-        Developed a suite of custom tools using the \textbf{YouTube Data API} for video and its metadata retrieval. 
-        Integrated an LLM-based reasoning module for contextual responses to the user.
-    \end{itemize}
-\end{minipage}
-\end{tabularx}\\[3pt]
+  \project{YouTube AI Agent – Intelligent Video Fetching \& Comparison}{\live{https://youtubeai.iamsreehari.in/}}{%
+    Built an AI agent using a REST architecture inspired by the MCP (\textbf{Model Context Protocol}) architecture to retrieve and compare YouTube videos.
+    Developed a suite of custom tools using the \textbf{YouTube Data API} for video and metadata retrieval.
+    Integrated an LLM-based reasoning module for contextual responses to the user.}
+\end{itemize}
 
-
-
-% Leadership and Volunteering
 \section{Awards and Certificates}
-\vspace{0.5em}
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\begin{minipage}[t]{\linewidth}
-        \begin{itemize}[nosep, after=\strut, leftmargin=2em, itemsep=2pt]
-        \item \textbf{Insta Raise Award (x2):} Received consecutive quarterly recognition as \textbf{Best Performer in Project Delivery} at \textbf{Infosys} for exceeding quality and timeline metrics. (Jan 2025, Jun 2025)
+\begin{itemize}[itemsep=4pt]
+  \item \textbf{Insta Raise Award (x3):} Received consecutive quarterly recognition as \textbf{Best Performer in Project Delivery} at \textbf{Infosys} for exceeding quality and timeline metrics. (Jan 2025, Jun 2025, Nov 2026)
+  \item \textbf{AWS Architecting on AWS with Jam (Certificate of Completion):} 4-day hands-on training by AWS on designing and deploying scalable, secure cloud architectures. \textit{(Completed: May 2022)}
+\end{itemize}
 
-        \item \textbf{AWS Architecting on AWS with Jam (Certificate of Completion):} 4-day hands-on training by AWS on designing and deploying scalable, secure cloud architectures. \textit{(Completed: May 2022)}\vspace{0.5em}
-    \end{itemize}
-\end{minipage}
-\end{tabularx}
 \end{document}
